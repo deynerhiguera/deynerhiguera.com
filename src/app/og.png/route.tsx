@@ -1,6 +1,8 @@
 import { ImageResponse } from "next/og";
 
 // A route handler, so the URL is only referenced where `pageMetadata` sets it.
+export const dynamic = "force-static";
+
 export function GET() {
   return new ImageResponse(
     (

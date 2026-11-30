@@ -14,6 +14,9 @@ import { site } from "@/lib/site";
 import { fontVariables } from "../fonts";
 import "../globals.css";
 
+// Any other value is a 404.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }

@@ -27,7 +27,7 @@ the repository root. They apply to every change.
   receive strings as props.
 - Colors are tokens in `src/app/globals.css`. Use `accent` for fills and
   `accent-text` for text, so dark mode stays readable.
-- Cache Components is enabled: wrap anything time dependent in `"use cache"`.
+- Every page is static. Unknown languages and project slugs are real 404s.
 
 ## Cursor crew
 

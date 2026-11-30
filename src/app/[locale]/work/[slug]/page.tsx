@@ -9,6 +9,8 @@ import { getI18n } from "@/i18n/server";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
 }

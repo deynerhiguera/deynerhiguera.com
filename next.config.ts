@@ -1,8 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
   experimental: {
     globalNotFound: true,
   },
@@ -24,7 +22,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       { source: "/", destination: "/en" },
-      { source: "/:path((?!(?:en|es)(?:/|$)|_next/).*)", destination: "/en/:path" },
+      { source: "/:path((?!(?:en|es|api)(?:/|$)|_next/).*)", destination: "/en/:path" },
     ];
   },
 };

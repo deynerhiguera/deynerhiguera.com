@@ -1,16 +1,9 @@
-import { cacheLife } from "next/cache";
-
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { site } from "@/lib/site";
 
-async function currentYear() {
-  "use cache";
-  cacheLife("days");
-  return new Date().getFullYear();
-}
-
-export async function SiteFooter({ dictionary }: { dictionary: Dictionary }) {
-  const year = await currentYear();
+export function SiteFooter({ dictionary }: { dictionary: Dictionary }) {
+  // Pages are static, so this is the year of the latest deploy.
+  const year = new Date().getFullYear();
   const { footer } = dictionary;
 
   return (
