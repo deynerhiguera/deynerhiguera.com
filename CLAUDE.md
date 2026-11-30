@@ -1,0 +1,63 @@
+@AGENTS.md
+
+# deynerhiguera.com
+
+Personal website and interactive resume. Next.js App Router, TypeScript strict,
+Tailwind CSS 4, Framer Motion. Deployed on Vercel.
+
+Use the `portfolio-dev` skill (`.claude/skills/portfolio-dev/SKILL.md`) for
+architecture details, the pull request template and deploy steps.
+
+## Authorship (mandatory)
+
+- The only author is `deynerhiguera`.
+- No `Co-Authored-By` trailers, no "Generated with" lines and no AI attribution in
+  commits, pull request titles or pull request descriptions.
+- Before pushing or opening a pull request, check that the active `gh` account is
+  `deynerhiguera`.
+- Never push without confirmation. Never merge: the owner reviews and merges.
+- Never force push to `main`.
+
+## Git
+
+- Conventional Commits in English, imperative mood, 72 characters at most.
+- Many small commits. Each one should lint, typecheck and build.
+- Version 1 ships in three pull requests:
+  1. Foundation and the cursor crew on the hero (issues #1, #2)
+  2. Sections, command palette, `/cv` and launch (issues #3 to #11)
+  3. "Ask my resume" assistant, always last (issue #12)
+- Branch names: `<type>/<issue>-short-description`.
+- Pull request titles in English; descriptions in Spanish, with screenshots.
+
+## Content
+
+- Invent nothing: no metrics, clients, testimonials or dates. Unknown values stay
+  as `[PLACEHOLDER]`.
+- Confirm facts with the owner, two or three questions at a time.
+- Never publish a phone number, messaging link, map, birthplace, student ID or GPA.
+- Email is offered only through a copy button.
+- The source resume file is never committed.
+- Every string exists in `en.ts` and `es.ts`.
+
+## Brand
+
+- White background, near-black `#111111` text, one accent `#1f3fb5`.
+- Headings in Oswald (bold, uppercase). Body in Inter. Both through `next/font`.
+- Editorial look: thick rules, big numbers, white space. Dark mode keeps it.
+- Tagline: "Focus today. Build tomorrow. All in." (English in both languages).
+
+## Quality bar
+
+- Lighthouse 95+ in every category, mobile first.
+- Content is server rendered; animation is only visual.
+- Respect `prefers-reduced-motion`; everything works with a keyboard.
+
+## Commands
+
+```bash
+npm run dev
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
