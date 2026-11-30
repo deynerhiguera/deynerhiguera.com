@@ -26,6 +26,18 @@ export const es: Dictionary = {
     role: "Líder Técnico en Optimal Technology",
     // Brand tagline, kept in English in both languages.
     tagline: "Focus today. Build tomorrow. All in.",
+    viewWork: "Ver mis proyectos",
+    contact: "Contáctame",
+    portraitPending: "[PLACEHOLDER] foto",
+    statsLabel: "Cifras clave",
+    stats: [
+      { value: "3.5+", label: "Años de experiencia" },
+      { value: "[PLACEHOLDER]", label: "Cifra por confirmar" },
+      { value: "[PLACEHOLDER]", label: "Cifra por confirmar" },
+    ],
+  },
+  crew: {
+    skip: "Saltar animación",
   },
   sections: {
     about: "Sobre mí",

@@ -23,6 +23,18 @@ export const en = {
   intro: {
     role: "Technical Leader at Optimal Technology",
     tagline: "Focus today. Build tomorrow. All in.",
+    viewWork: "View my work",
+    contact: "Get in touch",
+    portraitPending: "[PLACEHOLDER] photo",
+    statsLabel: "Key figures",
+    stats: [
+      { value: "3.5+", label: "Years of experience" },
+      { value: "[PLACEHOLDER]", label: "Figure to confirm" },
+      { value: "[PLACEHOLDER]", label: "Figure to confirm" },
+    ],
+  },
+  crew: {
+    skip: "Skip animation",
   },
   sections: {
     about: "About",

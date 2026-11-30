@@ -84,3 +84,27 @@
     }
   }
 }
+
+/*
+ * Cursor crew. Content is in the HTML from the start and stays in the
+ * accessibility tree; it is only clipped until a cursor builds it.
+ */
+[data-crew-section] {
+  position: relative;
+}
+
+@media screen {
+  html[data-crew="on"] [data-crew-section] [data-build]:not([data-built], :focus-within) {
+    clip-path: inset(0 100% 100% 0);
+  }
+}
+
+[data-build]:focus-within {
+  clip-path: none !important;
+}
+
+@media print {
+  [data-build] {
+    clip-path: none !important;
+  }
+}

@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 
+import { CrewDirector } from "@/components/crew/CrewDirector";
+import { crewInitScript } from "@/components/crew/initScript";
 import { InlineScript } from "@/components/InlineScript";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -48,6 +50,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
     <html lang={locale} className={fontVariables} suppressHydrationWarning>
       <head>
         <InlineScript html={themeInitScript} />
+        <InlineScript html={crewInitScript} />
       </head>
       <body className="flex min-h-dvh flex-col antialiased">
         <a
@@ -56,6 +59,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
         >
           {dictionary.a11y.skipToContent}
         </a>
+        {/* Early in the tab order, so "Skip animation" is quick to reach. */}
+        <CrewDirector skipLabel={dictionary.crew.skip} />
         <SiteHeader locale={locale} dictionary={dictionary} />
         <main id="content" tabIndex={-1} className="flex-1">
           {children}
