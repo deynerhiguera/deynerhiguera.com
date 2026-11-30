@@ -1,10 +1,7 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Deyner Higuera";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
-
-export default function OpengraphImage() {
+// A route handler, so the URL is only referenced where `pageMetadata` sets it.
+export function GET() {
   return new ImageResponse(
     (
       <div
@@ -27,6 +24,6 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", fontSize: 40 }}>Focus today. Build tomorrow. All in.</div>
       </div>
     ),
-    size,
+    { width: 1200, height: 630 },
   );
 }
