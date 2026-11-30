@@ -88,8 +88,9 @@ Screenshots live in the orphan branch `pr-assets`, never in the feature branch.
 
 1. In Vercel, choose **Add New → Project** and import
    `deynerhiguera/deynerhiguera.com`.
-2. Keep the detected Next.js settings and deploy. Every pull request then gets a
-   preview URL and `main` deploys to production.
+2. Set the framework preset to **Next.js** (it is not detected while `main` has no
+   application code) and deploy. Every pull request then gets a preview URL and
+   `main` deploys to production.
 
 ### Domain
 
