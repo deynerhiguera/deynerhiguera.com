@@ -21,7 +21,8 @@ export function ProjectCover({ project, number, locale, sizes, priority }: Proje
           alt={project.image.alt[locale]}
           fill
           sizes={sizes}
-          preload={priority}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
           className="object-cover object-left-top"
         />
       ) : (
