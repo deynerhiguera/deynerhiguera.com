@@ -113,6 +113,5 @@ export const es: Dictionary = {
     skills: "Habilidades y herramientas",
     work: "Proyectos destacados",
     contact: "Contacto",
-    pending: "Esta sección está en construcción.",
   },
 };

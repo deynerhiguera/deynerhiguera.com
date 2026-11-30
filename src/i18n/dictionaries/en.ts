@@ -110,7 +110,6 @@ export const en = {
     skills: "Skills & Tools",
     work: "Selected Works",
     contact: "Contact",
-    pending: "This section is being built.",
   },
 };
 
