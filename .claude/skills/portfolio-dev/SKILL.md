@@ -19,7 +19,13 @@ the repository root. They apply to every change.
 | `src/components/sections/` | Page sections |
 | `src/components/theme/` | Light and dark theme |
 | `src/components/crew/` | Cursor crew animation |
+| `src/components/cv/` | Printable resume sheet |
+| `src/components/assistant/` | Chat panel |
+| `src/content/` | Resume content: single source for pages, `/cv` and the assistant |
+| `src/lib/assistant/` | Retrieval, prompt, rate limits and request checks |
+| `src/app/api/ask/` | Server route that calls the Claude API |
 | `src/lib/site.ts` | Site name, URL and section ids |
+| `scripts/` | Resume PDF generation and its freshness test |
 
 - English has no URL prefix and Spanish lives under `/es`. The rewrites and
   redirects are in `next.config.ts`.
@@ -28,6 +34,24 @@ the repository root. They apply to every change.
 - Colors are tokens in `src/app/globals.css`. Use `accent` for fills and
   `accent-text` for text, so dark mode stays readable.
 - Every page is static. Unknown languages and project slugs are real 404s.
+
+## Content changes
+
+Edit `src/content/` (both languages). If the resume changes, run
+`npm run build && npm run cv:pdf` and commit the new PDFs; `npm test` fails when
+they are stale or longer than one page. PDF generation needs a local Chrome
+(`CHROME_PATH` overrides the macOS default).
+
+## Ask my resume
+
+- BM25 keyword retrieval over `src/lib/assistant/knowledge.ts`, then one streamed
+  call to `claude-opus-5-5` with low effort. Server-side refusal fallback is on.
+- The panel only renders, and the route only answers, when `ANTHROPIC_API_KEY` is
+  set and, in production, a shared rate limit store is configured.
+- Limits per visitor: 5 a minute and 30 a day. Whole site: 200 a day
+  (`limit.ts`). Also set a monthly spend limit in the Claude Console.
+- Both are read at build time, so redeploy after changing them.
+- To test without a key, point `ANTHROPIC_BASE_URL` at a local stand-in.
 
 ## Cursor crew
 
@@ -105,6 +129,9 @@ Screenshots live in the orphan branch `pr-assets`, never in the feature branch.
 
 | Name | Needed for |
 |---|---|
+| `ANTHROPIC_API_KEY` | Assistant |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Assistant rate limit. The `KV_REST_API_*` names also work |
 | `NEXT_PUBLIC_SITE_URL` | Optional. Defaults to `https://deynerhiguera.com` |
 
-Secrets are set in Vercel only and never committed.
+Secrets are set in Vercel only and never committed. For the rate limit, add an
+Upstash Redis database from the Vercel Marketplace and connect it to the project.

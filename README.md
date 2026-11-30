@@ -2,12 +2,17 @@
 
 Personal website and interactive resume of Deyner Higuera.
 
-A crew of labeled cursors builds the first screen like a live design-tool session.
+A crew of labeled cursors builds each section like a live design-tool session.
 The content is server rendered, so it reads the same with the animation off.
+
+It has English and Spanish versions, light and dark themes, a command palette
+(Cmd/Ctrl+K), case studies, a one-page printable resume and an optional assistant
+that answers questions about the resume with AI.
 
 ## Stack
 
-Next.js (App Router), TypeScript, Tailwind CSS and Framer Motion, deployed on Vercel.
+Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion and the Claude API,
+deployed on Vercel.
 
 ## Run it
 
@@ -24,6 +29,7 @@ npm run dev
 | `npm run typecheck` | Route types and TypeScript |
 | `npm test` | Unit tests |
 | `npm run build` | Production build |
+| `npm run cv:pdf` | Regenerate the resume PDFs after a build |
 | `npm run check` | All of the above, run before pushing |
 
 Architecture and deploy steps are in
