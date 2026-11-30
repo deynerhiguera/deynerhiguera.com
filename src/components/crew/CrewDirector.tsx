@@ -34,10 +34,15 @@ function isOnScreen(element: HTMLElement) {
   return rect.bottom > 0 && rect.top < window.innerHeight;
 }
 
+/** The visitor has mostly scrolled past this section. */
+function isMostlyPassed(element: HTMLElement) {
+  return element.getBoundingClientRect().bottom < window.innerHeight * 0.4;
+}
+
 /**
  * Builds each `data-crew-section` once, when it scrolls into view. One crew
- * serves the whole page, so sections wait in a queue and any that leaves the
- * screen is completed at once.
+ * serves the whole page, so sections wait in a queue. A section that leaves the
+ * screen, or is mostly passed while another waits, is completed at once.
  */
 export function CrewDirector({ skipLabel }: { skipLabel: string }) {
   const [job, setJob] = useState<Job | null>(null);
@@ -86,7 +91,8 @@ export function CrewDirector({ skipLabel }: { skipLabel: string }) {
       while (!current) {
         const next = queue.shift();
         if (!next) return;
-        if (isOnScreen(next)) void start(next);
+        const outdated = queue.length > 0 && isMostlyPassed(next);
+        if (isOnScreen(next) && !outdated) void start(next);
         else revealSection(next);
       }
     }
@@ -98,6 +104,14 @@ export function CrewDirector({ skipLabel }: { skipLabel: string }) {
       advance();
     };
 
+    // Keeps the crew where the visitor is looking.
+    const follow = () => {
+      if (!current) return;
+      if (!isOnScreen(current) || (queue.length > 0 && isMostlyPassed(current))) {
+        finishRef.current();
+      }
+    };
+
     // The huge top margin also reports sections that were jumped over.
     const observer = new IntersectionObserver(
       (entries) => {
@@ -106,6 +120,7 @@ export function CrewDirector({ skipLabel }: { skipLabel: string }) {
           observer.unobserve(entry.target);
           queue.push(entry.target as HTMLElement);
         }
+        follow();
         advance();
       },
       { rootMargin: "100000px 0px -20% 0px" },
@@ -143,11 +158,13 @@ export function CrewDirector({ skipLabel }: { skipLabel: string }) {
       setJob(null);
     };
 
+    window.addEventListener("scroll", follow, { passive: true });
     window.addEventListener("resize", onResize);
     motionQuery.addEventListener("change", onMotionChange);
 
     return () => {
       stop();
+      window.removeEventListener("scroll", follow);
       window.removeEventListener("resize", onResize);
       motionQuery.removeEventListener("change", onMotionChange);
     };
@@ -158,18 +175,9 @@ export function CrewDirector({ skipLabel }: { skipLabel: string }) {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") skip();
     };
-    // Nobody is watching a section that left the screen.
-    const offscreen = new IntersectionObserver(([entry]) => {
-      if (entry && !entry.isIntersecting) finish();
-    });
-
     window.addEventListener("keydown", onKeyDown);
-    offscreen.observe(job.section);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      offscreen.disconnect();
-    };
-  }, [job, skip, finish]);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [job, skip]);
 
   if (!job) return null;
 
