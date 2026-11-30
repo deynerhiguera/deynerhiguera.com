@@ -24,6 +24,7 @@ npm run dev
 | `npm run typecheck` | Route types and TypeScript |
 | `npm test` | Unit tests |
 | `npm run build` | Production build |
+| `npm run check` | All of the above, run before pushing |
 
 Architecture and deploy steps are in
 [`.claude/skills/portfolio-dev/SKILL.md`](.claude/skills/portfolio-dev/SKILL.md).

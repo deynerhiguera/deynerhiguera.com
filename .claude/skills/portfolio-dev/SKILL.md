@@ -77,7 +77,7 @@ Screenshots live in the orphan branch `pr-assets`, never in the feature branch.
 
 ## Verify before a pull request
 
-1. `npm run lint && npm run typecheck && npm test && npm run build`
+1. `npm run check` (this repository does not use GitHub Actions)
 2. `npm start`, then check both languages, both themes, a 390px wide screen,
    keyboard navigation and reduced motion.
 3. Run Lighthouse on mobile and desktop.
