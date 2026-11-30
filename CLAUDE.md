@@ -16,7 +16,8 @@ architecture details, the pull request template and deploy steps.
 - Before pushing or opening a pull request, check that the active `gh` account is
   `deynerhiguera`.
 - Never push without confirmation. Never merge: the owner reviews and merges.
-- Never force push to `main`.
+- Never force push to `main` or `develop`.
+- Pull requests target `develop`.
 
 ## Git
 

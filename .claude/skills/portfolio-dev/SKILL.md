@@ -76,7 +76,7 @@ Title in English (conventional commit style). Description in Spanish:
 ```markdown
 ## Issues
 
-Closes #N
+Refs #N
 
 ## ¿Qué hace este PR?
 
@@ -92,7 +92,7 @@ Closes #N
 - [ ] Probado localmente
 - [ ] No hay código comentado
 - [ ] No hay logs temporales
-- [ ] La rama está actualizada con main
+- [ ] La rama está actualizada con develop
 - [ ] Se agregaron pruebas si aplica
 - [ ] Se actualizó documentación si aplica
 ```
