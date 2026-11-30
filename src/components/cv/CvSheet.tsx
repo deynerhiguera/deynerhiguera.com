@@ -23,7 +23,7 @@ export function CvSheet({ locale, dictionary }: { locale: Locale; dictionary: Di
     .reverse();
 
   return (
-    <article className="cv-sheet mx-auto w-[210mm] max-w-full bg-bg p-[10mm] text-[8.6pt] leading-[1.35] text-fg">
+    <article className="cv-sheet mx-auto w-[210mm] max-w-full bg-bg p-[10mm] text-[9.2pt] leading-[1.38] text-fg">
       <header className="mb-3 border-b-[5px] border-fg pb-2">
         <h1 className="text-[28pt] display">{profile.name}</h1>
         <p className="mt-1 text-[11pt] font-semibold text-accent-text">{profile.title[locale]}</p>
