@@ -1,10 +1,12 @@
+import { cvDownloadHref } from "@/content/cv";
+import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 
 import { Portrait } from "./Portrait";
 
 const cta = "flex min-h-12 items-center border-2 px-6 text-sm font-bold uppercase";
 
-export function Intro({ dictionary }: { dictionary: Dictionary }) {
+export function Intro({ locale, dictionary }: { locale: Locale; dictionary: Dictionary }) {
   const { intro } = dictionary;
 
   return (
@@ -43,23 +45,23 @@ export function Intro({ dictionary }: { dictionary: Dictionary }) {
             >
               {intro.contact}
             </a>
+            <a
+              href={cvDownloadHref(locale)}
+              download
+              data-build="box"
+              className={`${cta} border-fg hover:bg-fg hover:text-bg`}
+            >
+              {intro.downloadCv}
+            </a>
           </div>
         </div>
 
         <Portrait caption={intro.portraitPending} />
 
         <ul aria-label={intro.statsLabel} className="grid grid-cols-3 gap-4 lg:col-span-2">
-          {intro.stats.map((stat, index) => (
-            <li key={index} data-build="box" className="flex min-w-0 flex-col pt-3 rule-top">
-              <span
-                className={
-                  stat.value === "[PLACEHOLDER]"
-                    ? "flex min-h-12 items-center text-[0.7rem] font-semibold wrap-anywhere text-muted md:min-h-16 md:text-base"
-                    : "min-h-12 text-5xl display md:min-h-16 md:text-6xl"
-                }
-              >
-                {stat.value}
-              </span>
+          {intro.stats.map((stat) => (
+            <li key={stat.label} data-build="box" className="flex min-w-0 flex-col pt-3 rule-top">
+              <span className="text-5xl display md:text-6xl">{stat.value}</span>
               <span className="mt-1 text-sm text-muted">{stat.label}</span>
             </li>
           ))}

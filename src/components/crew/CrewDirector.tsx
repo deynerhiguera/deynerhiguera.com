@@ -29,37 +29,36 @@ function firstScreenBudget() {
   return Math.min(timing.firstScreenMaxBudget, Math.max(timing.firstScreenMinBudget, left));
 }
 
+function isOnScreen(element: HTMLElement) {
+  const rect = element.getBoundingClientRect();
+  return rect.bottom > 0 && rect.top < window.innerHeight;
+}
+
+/** The visitor has mostly scrolled past this section. */
+function isMostlyPassed(element: HTMLElement) {
+  return element.getBoundingClientRect().bottom < window.innerHeight * 0.4;
+}
+
 /**
  * Builds each `data-crew-section` once, when it scrolls into view. One crew
- * serves the whole page: moving on to a new section completes the previous one.
+ * serves the whole page, so sections wait in a queue. A section that leaves the
+ * screen, or is mostly passed while another waits, is completed at once.
  */
 export function CrewDirector({ skipLabel }: { skipLabel: string }) {
   const [job, setJob] = useState<Job | null>(null);
-  const current = useRef<HTMLElement | null>(null);
-  const stop = useRef<() => void>(() => {});
-
-  const finish = useCallback(() => {
-    if (current.current) revealSection(current.current);
-    current.current = null;
-    setJob(null);
-  }, []);
-
-  const skip = useCallback(() => {
-    try {
-      sessionStorage.setItem(skipStorageKey, "skipped");
-    } catch {
-      // Storage can be blocked; the skip then lasts until the next load.
-    }
-    stop.current();
-    delete document.documentElement.dataset.crew;
-    finish();
-  }, [finish]);
+  const finishRef = useRef<() => void>(() => {});
+  const skipRef = useRef<() => void>(() => {});
+  const finish = useCallback(() => finishRef.current(), []);
+  const skip = useCallback(() => skipRef.current(), []);
 
   useEffect(() => {
     const root = document.documentElement;
     if (root.dataset.crew !== "on") return;
     root.dataset.crewReady = "true";
 
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-crew-section]"));
+    const queue: HTMLElement[] = [];
+    let current: HTMLElement | null = null;
     let cancelled = false;
     let jobs = 0;
     const stageModule = import("./CrewStage");
@@ -69,91 +68,116 @@ export function CrewDirector({ skipLabel }: { skipLabel: string }) {
     ]);
 
     async function start(section: HTMLElement) {
-      if (current.current) revealSection(current.current);
-      current.current = section;
-      setJob(null);
+      current = section;
       const id = ++jobs;
 
       try {
         const [{ default: Stage }] = await Promise.all([stageModule, fontsReady]);
-        if (cancelled || current.current !== section) return;
+        if (cancelled || current !== section) return;
 
         const targets = measureTargets(section);
-        if (targets.length === 0) return finish();
+        if (targets.length === 0) return finishRef.current();
 
         const { width, height } = section.getBoundingClientRect();
         const budget = id === 1 ? firstScreenBudget() : timing.sectionBudget;
         setJob({ id, section, targets, size: { width, height }, budget, Stage });
       } catch {
         // The animation code failed to load: show the content.
-        finish();
+        finishRef.current();
       }
     }
+
+    function advance() {
+      while (!current) {
+        const next = queue.shift();
+        if (!next) return;
+        const outdated = queue.length > 0 && isMostlyPassed(next);
+        if (isOnScreen(next) && !outdated) void start(next);
+        else revealSection(next);
+      }
+    }
+
+    finishRef.current = () => {
+      if (current) revealSection(current);
+      current = null;
+      setJob(null);
+      advance();
+    };
+
+    // Keeps the crew where the visitor is looking.
+    const follow = () => {
+      if (!current) return;
+      if (!isOnScreen(current) || (queue.length > 0 && isMostlyPassed(current))) {
+        finishRef.current();
+      }
+    };
 
     // The huge top margin also reports sections that were jumped over.
     const observer = new IntersectionObserver(
       (entries) => {
-        const arrived = entries.filter((entry) => entry.isIntersecting);
-        arrived.forEach((entry) => observer.unobserve(entry.target));
-
-        const visible = arrived.filter((entry) => entry.boundingClientRect.bottom > 0);
-        const next = visible.at(-1)?.target as HTMLElement | undefined;
-        for (const entry of arrived) {
-          if (entry.target !== next) revealSection(entry.target);
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(entry.target);
+          queue.push(entry.target as HTMLElement);
         }
-        if (next) void start(next);
+        follow();
+        advance();
       },
       { rootMargin: "100000px 0px -20% 0px" },
     );
-
-    document
-      .querySelectorAll<HTMLElement>("[data-crew-section]")
-      .forEach((section) => observer.observe(section));
+    sections.forEach((section) => observer.observe(section));
 
     // Measurements go stale when the layout width changes.
     let width = window.innerWidth;
     const onResize = () => {
       if (window.innerWidth !== width) {
         width = window.innerWidth;
-        finish();
+        finishRef.current();
       }
     };
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const onMotionChange = () => {
-      if (motionQuery.matches) skip();
+      if (motionQuery.matches) skipRef.current();
     };
-
-    window.addEventListener("resize", onResize);
-    motionQuery.addEventListener("change", onMotionChange);
-    stop.current = () => {
+    const stop = () => {
       cancelled = true;
       observer.disconnect();
+      queue.length = 0;
     };
 
+    skipRef.current = () => {
+      try {
+        sessionStorage.setItem(skipStorageKey, "skipped");
+      } catch {
+        // Storage can be blocked; the skip then lasts until the next load.
+      }
+      stop();
+      delete root.dataset.crew;
+      sections.forEach(revealSection);
+      current = null;
+      setJob(null);
+    };
+
+    window.addEventListener("scroll", follow, { passive: true });
+    window.addEventListener("resize", onResize);
+    motionQuery.addEventListener("change", onMotionChange);
+
     return () => {
-      stop.current();
+      stop();
+      window.removeEventListener("scroll", follow);
       window.removeEventListener("resize", onResize);
       motionQuery.removeEventListener("change", onMotionChange);
     };
-  }, [finish, skip]);
+  }, []);
 
   useEffect(() => {
     if (!job) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") skip();
     };
-    // Nobody is watching a section that left the screen.
-    const offscreen = new IntersectionObserver(([entry]) => {
-      if (entry && !entry.isIntersecting) finish();
-    });
-
     window.addEventListener("keydown", onKeyDown);
-    offscreen.observe(job.section);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      offscreen.disconnect();
-    };
-  }, [job, skip, finish]);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [job, skip]);
 
   if (!job) return null;
 

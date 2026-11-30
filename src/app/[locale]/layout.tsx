@@ -1,17 +1,23 @@
 import type { Metadata, Viewport } from "next";
 
+import { AskResume } from "@/components/assistant/AskResume";
 import { CrewDirector } from "@/components/crew/CrewDirector";
 import { crewInitScript } from "@/components/crew/initScript";
 import { InlineScript } from "@/components/InlineScript";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { themeInitScript } from "@/components/theme/theme";
-import { localeHref, locales } from "@/i18n/config";
+import { locales } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
+import { assistantEnabled } from "@/lib/assistant/config";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
 import { fontVariables } from "../fonts";
 import "../globals.css";
+
+// Any other value is a 404.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -22,16 +28,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     metadataBase: new URL(site.url),
-    title: dictionary.meta.title,
-    description: dictionary.meta.description,
-    alternates: {
-      canonical: localeHref(locale),
-      languages: {
-        en: localeHref("en"),
-        es: localeHref("es"),
-        "x-default": localeHref("en"),
-      },
-    },
+    ...pageMetadata({
+      locale,
+      path: "/",
+      title: dictionary.meta.title,
+      description: dictionary.meta.description,
+    }),
   };
 }
 
@@ -66,6 +68,9 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
           {children}
         </main>
         <SiteFooter dictionary={dictionary} />
+        {assistantEnabled(process.env) && (
+          <AskResume locale={locale} labels={dictionary.assistant} />
+        )}
       </body>
     </html>
   );
