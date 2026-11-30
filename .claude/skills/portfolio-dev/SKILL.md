@@ -37,7 +37,7 @@ Mark a section with `data-crew-section` and each element to build with
 - Do not nest `data-build` elements.
 - Text elements should hug their content (`w-fit`), so the selection frame fits.
 - `initScript.ts` alone decides whether the animation runs (reduced motion,
-  low-end device, data saver, previous skip, late JavaScript).
+  low-end device, data saver, previous skip, late JavaScript, URL with a `#section`).
 - Content is hidden only with `clip-path`, so it stays in the accessibility tree.
 - `plan.ts` and `typing.ts` are pure and unit tested.
 - The first screen must finish within 4 seconds; timings are in `config.ts`.
