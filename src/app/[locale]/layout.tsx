@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 
+import { AskResume } from "@/components/assistant/AskResume";
 import { CrewDirector } from "@/components/crew/CrewDirector";
 import { crewInitScript } from "@/components/crew/initScript";
 import { InlineScript } from "@/components/InlineScript";
@@ -8,6 +9,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { themeInitScript } from "@/components/theme/theme";
 import { locales } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
+import { assistantEnabled } from "@/lib/assistant/config";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
@@ -66,6 +68,9 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
           {children}
         </main>
         <SiteFooter dictionary={dictionary} />
+        {assistantEnabled(process.env) && (
+          <AskResume locale={locale} labels={dictionary.assistant} />
+        )}
       </body>
     </html>
   );
