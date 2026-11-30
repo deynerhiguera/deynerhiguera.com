@@ -108,3 +108,25 @@
     clip-path: none !important;
   }
 }
+
+/* The resume is always printed on white, whatever the screen theme is. */
+.cv-sheet {
+  --bg: #ffffff;
+  --fg: #111111;
+  --muted: #444444;
+  --accent-text: #1f3fb5;
+  color-scheme: light;
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  :root {
+    --bg: #ffffff;
+    --fg: #111111;
+    print-color-adjust: exact;
+  }
+}
