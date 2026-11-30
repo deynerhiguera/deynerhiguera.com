@@ -6,8 +6,9 @@ import { InlineScript } from "@/components/InlineScript";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { themeInitScript } from "@/components/theme/theme";
-import { localeHref, locales } from "@/i18n/config";
+import { locales } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
 import { fontVariables } from "../fonts";
@@ -22,16 +23,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     metadataBase: new URL(site.url),
-    title: dictionary.meta.title,
-    description: dictionary.meta.description,
-    alternates: {
-      canonical: localeHref(locale),
-      languages: {
-        en: localeHref("en"),
-        es: localeHref("es"),
-        "x-default": localeHref("en"),
-      },
-    },
+    ...pageMetadata({
+      locale,
+      path: "/",
+      title: dictionary.meta.title,
+      description: dictionary.meta.description,
+    }),
   };
 }
 

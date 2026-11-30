@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 
 import { InlineScript } from "@/components/InlineScript";
 import { themeInitScript } from "@/components/theme/theme";
+import { site } from "@/lib/site";
 
 import { fontVariables } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: "404 | Deyner Higuera",
   description: "Page not found. Página no encontrada.",
 };
