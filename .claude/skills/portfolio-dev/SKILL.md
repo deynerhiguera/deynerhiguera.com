@@ -17,9 +17,14 @@ the repository root. They apply to every change.
 | `src/i18n/` | Locale config, typed dictionaries, `getI18n()` |
 | `src/components/layout/` | Header and footer |
 | `src/components/sections/` | Page sections |
-| `src/components/theme/` | Light and dark theme |
-| `src/components/crew/` | Cursor crew animation |
+| `src/components/motion/` | Scroll and pointer effects (`MotionRuntime`), split text, ambient background |
+| `src/components/cv/` | Harvard-format resume sheet, printed to PDF |
+| `src/components/assistant/` | Chat panel |
+| `src/content/` | Resume content: single source for pages, the resume PDF and the assistant |
+| `src/lib/assistant/` | Retrieval, prompt, rate limits and request checks |
+| `src/app/api/ask/` | Server route that calls the Claude API |
 | `src/lib/site.ts` | Site name, URL and section ids |
+| `scripts/` | Resume PDF generation and its freshness test |
 
 - English has no URL prefix and Spanish lives under `/es`. The rewrites and
   redirects are in `next.config.ts`.
@@ -27,23 +32,46 @@ the repository root. They apply to every change.
   receive strings as props.
 - Colors are tokens in `src/app/globals.css`. Use `accent` for fills and
   `accent-text` for text, so dark mode stays readable.
-- Cache Components is enabled: wrap anything time dependent in `"use cache"`.
+- Every page is static. Unknown languages and project slugs are real 404s.
 
-## Cursor crew
+## Content changes
 
-Mark a section with `data-crew-section` and each element to build with
-`data-build="text" | "box" | "image"`. `data-build-by="deyner"` assigns a cursor.
+Edit `src/content/` (both languages). If the resume changes, run
+`npm run build && npm run cv:pdf` and commit the new PDFs; `npm test` fails when
+they are stale or longer than one page. PDF generation needs a local Chrome
+(`CHROME_PATH` overrides the macOS default).
 
-- Do not nest `data-build` elements.
-- Text elements should hug their content (`w-fit`), so the selection frame fits.
-- `initScript.ts` alone decides whether the animation runs (reduced motion,
-  low-end device, data saver, previous skip, late JavaScript).
-- Content is hidden only with `clip-path`, so it stays in the accessibility tree.
-- `plan.ts` and `typing.ts` are pure and unit tested.
-- The first screen must finish within 4 seconds; timings are in `config.ts`.
+## Ask my resume
 
-Lighthouse counts clipped text as painted, so its LCP does not measure when the
-build finishes. Check the real finish time as well.
+- BM25 keyword retrieval over `src/lib/assistant/knowledge.ts`, then one streamed
+  call to `claude-opus-5-5` with low effort. Server-side refusal fallback is on.
+- The panel only renders, and the route only answers, when `ANTHROPIC_API_KEY` is
+  set and, in production, a shared rate limit store is configured.
+- Limits per visitor: 5 a minute and 30 a day. Whole site: 200 a day
+  (`limit.ts`). Also set a monthly spend limit in the Claude Console.
+- Both are read at build time, so redeploy after changing them.
+- To test without a key, point `ANTHROPIC_BASE_URL` at a local stand-in.
+
+## Motion
+
+`MotionRuntime` drives every effect. Elements opt in with data attributes, so the
+markup stays server rendered:
+
+- `data-motion-reveal="rise" | "start" | "end" | "scale" | "letters"`: animates once
+  on entering the viewport. `--motion-delay` staggers items.
+- `data-motion-scroll="timeline" | "about" | "portrait"`: writes scroll progress to
+  CSS variables once per frame.
+- `data-motion-stack` with `data-motion-stack-item`: sticky service cards, equalized
+  to the tallest card.
+- `data-motion-loop`: looping animations (marquees, glows) run only while visible.
+
+Everything respects `prefers-reduced-motion`. After editing `globals.css`, restart
+`npm run dev`: Turbopack can keep serving the old stylesheet.
+
+## Resume PDF
+
+`/cv` renders the resume only so `npm run cv:pdf` can print it. It is not linked,
+not in the sitemap and marked `noindex`; visitors download the PDF.
 
 ## Pull request template
 
@@ -52,7 +80,7 @@ Title in English (conventional commit style). Description in Spanish:
 ```markdown
 ## Issues
 
-Closes #N
+Refs #N
 
 ## ¿Qué hace este PR?
 
@@ -68,7 +96,7 @@ Closes #N
 - [ ] Probado localmente
 - [ ] No hay código comentado
 - [ ] No hay logs temporales
-- [ ] La rama está actualizada con main
+- [ ] La rama está actualizada con develop
 - [ ] Se agregaron pruebas si aplica
 - [ ] Se actualizó documentación si aplica
 ```
@@ -77,8 +105,8 @@ Screenshots live in the orphan branch `pr-assets`, never in the feature branch.
 
 ## Verify before a pull request
 
-1. `npm run lint && npm run typecheck && npm test && npm run build`
-2. `npm start`, then check both languages, both themes, a 390px wide screen,
+1. `npm run check` (this repository does not use GitHub Actions)
+2. `npm start`, then check both languages, a 390px wide screen,
    keyboard navigation and reduced motion.
 3. Run Lighthouse on mobile and desktop.
 
@@ -105,6 +133,9 @@ Screenshots live in the orphan branch `pr-assets`, never in the feature branch.
 
 | Name | Needed for |
 |---|---|
+| `ANTHROPIC_API_KEY` | Assistant |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Assistant rate limit. The `KV_REST_API_*` names also work |
 | `NEXT_PUBLIC_SITE_URL` | Optional. Defaults to `https://deynerhiguera.com` |
 
-Secrets are set in Vercel only and never committed.
+Secrets are set in Vercel only and never committed. For the rate limit, add an
+Upstash Redis database from the Vercel Marketplace and connect it to the project.
