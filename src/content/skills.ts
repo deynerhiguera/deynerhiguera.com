@@ -16,7 +16,18 @@ export const skillGroups: SkillGroup[] = [
   {
     id: "backend",
     title: { en: "Backend", es: "Backend" },
-    items: ["Node.js", "NestJS", "Spring Boot", "Enterprise JavaBeans", ".NET Core"],
+    items: ["Node.js", "NestJS", "Spring Boot", "Enterprise JavaBeans", ".NET Core", "Prisma", "Supabase", "Appwrite"],
+  },
+  {
+    id: "integrations",
+    title: { en: "API & integrations", es: "APIs e integraciones" },
+    items: [
+      "Axios",
+      "Postman",
+      { en: "Payment integration", es: "Integración de pagos" },
+      "Google Auth",
+      "NextAuth.js",
+    ],
   },
   {
     id: "cloud",
@@ -64,10 +75,18 @@ export const skillGroups: SkillGroup[] = [
     id: "ai",
     title: { en: "AI & data systems", es: "IA y sistemas basados en datos" },
     items: [
+      "Claude",
+      "Cursor",
+      "Codex",
       { en: "Generative AI", es: "IA generativa" },
       { en: "Recommendation engines", es: "Motores de recomendación" },
       { en: "Applied machine learning", es: "Machine learning aplicado" },
       { en: "Inference pipelines", es: "Pipelines de inferencia" },
     ],
+  },
+  {
+    id: "tools",
+    title: { en: "Tools & testing", es: "Herramientas y pruebas" },
+    items: ["Git / GitHub", "Figma", "Jest", "React Testing Library"],
   },
 ];

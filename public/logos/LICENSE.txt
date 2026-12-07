@@ -1,0 +1,4 @@
+Brand logos from Devicon (https://devicon.dev), MIT license, via @iconify-json/devicon 1.2.88 (cursor.svg recolored light gray for the dark background).
+aws-lambda.svg, jest.svg and google-auth.svg from the Iconify "logos" set (https://github.com/gilbarbara/logos), CC0 1.0.
+axios.svg, claude.svg and codex.svg from Simple Icons (https://simpleicons.org), CC0 1.0.
+Concept icons (including payment-integration.svg and nextauth.svg) from Lucide (https://lucide.dev), ISC license, drawn in light gray.

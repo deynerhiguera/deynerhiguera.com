@@ -9,17 +9,20 @@ export const es: Dictionary = {
   a11y: {
     skipToContent: "Saltar al contenido",
     mainNavigation: "Navegación principal",
-    switchTheme: "Cambiar entre tema claro y oscuro",
+    openMenu: "Abrir menú",
+    closeMenu: "Cerrar menú",
+    scrollTop: "Volver arriba",
   },
   localeSwitch: {
     label: "EN",
     description: "View in English",
   },
   nav: {
-    about: "Perfil",
-    career: "Trayectoria",
-    skills: "Habilidades",
+    services: "Servicios",
+    career: "Experiencia",
     work: "Proyectos",
+    about: "Sobre mí",
+    skills: "Stack",
     contact: "Contacto",
   },
   intro: {
@@ -27,7 +30,7 @@ export const es: Dictionary = {
     // Brand tagline, kept in English in both languages.
     tagline: "Focus today. Build tomorrow. All in.",
     viewWork: "Ver mis proyectos",
-    contact: "Contáctame",
+    contact: "Hablemos",
     portraitPending: "[PLACEHOLDER] foto",
     statsLabel: "Cifras clave",
     stats: [
@@ -36,9 +39,8 @@ export const es: Dictionary = {
       { value: "2", label: "Certificaciones X-Road®" },
     ],
     downloadCv: "Descargar CV",
-  },
-  crew: {
-    skip: "Saltar animación",
+    profiles: "Perfiles",
+    scroll: "Desliza",
   },
   about: {
     education: "Educación",
@@ -67,12 +69,38 @@ export const es: Dictionary = {
     copyFailed: "No se pudo copiar. La dirección es:",
     linkedin: "LinkedIn",
     github: "GitHub",
+    emailMe: "Escríbeme",
+    location: "Ubicación",
+    resume: "Hoja de vida",
+    resumeFile: "Descargar el PDF",
   },
   footer: {
-    builtWith: "Hecho con Next.js",
-    credits: "Créditos",
-    structure: "Orden de secciones inspirado en",
-    cursors: "Idea de los cursores inspirada en",
+    headline: ["Construyamos", "juntos."],
+    socials: "Redes",
+    contact: "Contacto",
+  },
+  home: {
+    services: {
+      title: ["Lo que", "hago"],
+      label: "Servicios",
+      lead: "Lidero equipos y construyo sistemas productivos, desde el primer requerimiento hasta el último despliegue.",
+      cta: "Hablemos de esto",
+    },
+    career: ["Trayectoria y", "experiencia"],
+    works: {
+      title: ["Proyectos", "destacados"],
+      lead: "Proyectos para clientes y personales, cada uno con un breve caso de estudio.",
+      details: "Ver detalles",
+    },
+    about: { label: "Sobre mí" },
+    stack: ["Mi", "stack"],
+    contact: {
+      eyebrow: ["Ponte en", "contacto"],
+      headline: ["Hablemos", "de", "tu idea."],
+      lead: "¿Tienes un proyecto o una vacante? Copia mi correo y escríbeme.",
+      card: "Escríbeme",
+      cardLead: "Copia mi correo y cuéntame sobre tu proyecto o vacante.",
+    },
   },
   palette: {
     open: "Abrir paleta de comandos",
@@ -86,12 +114,10 @@ export const es: Dictionary = {
   },
   cv: {
     title: "Hoja de vida",
-    back: "Volver al sitio",
-    download: "Descargar CV",
-    print: "Imprimir",
-    summary: "Perfil",
     experience: "Experiencia",
-    skills: "Habilidades",
+    skills: "Habilidades y certificaciones",
+    spokenLanguages: "Idiomas",
+    interests: "Intereses",
   },
   assistant: {
     open: "Pregunta a mi CV",
@@ -101,6 +127,7 @@ export const es: Dictionary = {
     label: "Tu pregunta",
     send: "Preguntar",
     answerLabel: "Respuesta de IA",
+    badge: "Asistente IA",
     thinking: "Escribiendo una respuesta…",
     close: "Cerrar",
     errorLimit: "Llegaste al límite de preguntas. Intenta más tarde.",
@@ -108,10 +135,11 @@ export const es: Dictionary = {
     errorGeneric: "El asistente no está disponible en este momento.",
   },
   sections: {
-    about: "Sobre mí",
-    career: "Trayectoria",
-    skills: "Habilidades y herramientas",
+    services: "Lo que hago",
+    career: "Trayectoria y experiencia",
     work: "Proyectos destacados",
+    about: "Sobre mí",
+    skills: "Mi stack",
     contact: "Contacto",
   },
 };

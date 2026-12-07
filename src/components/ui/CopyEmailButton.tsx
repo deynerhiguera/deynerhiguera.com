@@ -1,15 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 import { emailAddress } from "@/lib/email";
 
 type CopyEmailButtonProps = {
   labels: { copyEmail: string; copied: string; copyFailed: string };
   className?: string;
+  /** Shows only this icon; the label stays available to screen readers. */
+  icon?: ReactNode;
+  children?: ReactNode;
 };
 
-export function CopyEmailButton({ labels, className }: CopyEmailButtonProps) {
+export function CopyEmailButton({ labels, className, icon, children }: CopyEmailButtonProps) {
   const [status, setStatus] = useState("");
 
   async function copy() {
@@ -21,19 +24,39 @@ export function CopyEmailButton({ labels, className }: CopyEmailButtonProps) {
     }
   }
 
+  const button = (
+    <button
+      type="button"
+      onClick={copy}
+      title={icon ? labels.copyEmail : undefined}
+      aria-label={icon ? labels.copyEmail : undefined}
+      className={
+        className ??
+        "cta-space-btn cursor-pointer"
+      }
+    >
+      {icon ?? children ?? labels.copyEmail}
+    </button>
+  );
+
+  if (icon) {
+    return (
+      <span className="relative inline-flex">
+        {button}
+        <span
+          role="status"
+          className="absolute top-full left-1/2 mt-2 -translate-x-1/2 rounded-full bg-accent px-3 py-1 text-xs font-semibold whitespace-nowrap empty:hidden"
+        >
+          {status}
+        </span>
+      </span>
+    );
+  }
+
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-      <button
-        type="button"
-        onClick={copy}
-        className={
-          className ??
-          "min-h-12 cursor-pointer border-2 border-accent bg-accent px-6 text-sm font-bold text-on-accent uppercase hover:border-fg hover:bg-fg hover:text-bg"
-        }
-      >
-        {labels.copyEmail}
-      </button>
-      <p role="status" className="text-sm font-semibold">
+      {button}
+      <p role="status" className="text-sm font-semibold empty:sr-only">
         {status}
       </p>
     </div>

@@ -101,10 +101,10 @@ export function AskResume({ locale, labels }: AskResumeProps) {
           role="dialog"
           aria-labelledby="ask-title"
           onKeyDown={(event) => event.key === "Escape" && close()}
-          className="fixed right-4 bottom-20 z-50 flex max-h-[min(36rem,calc(100dvh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col border-4 border-fg bg-bg"
+          className="fixed start-5 bottom-28 z-50 flex max-h-[min(36rem,calc(100dvh-9rem))] w-[min(24rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-accent/50 bg-surface shadow-[0_0_60px_-15px_var(--accent)]"
         >
-          <div className="flex items-center justify-between border-b-4 border-fg pl-4">
-            <h2 id="ask-title" className="text-xl display">
+          <div className="flex items-center justify-between border-b border-line pl-4">
+            <h2 id="ask-title" className="text-xl font-bold">
               {labels.title}
             </h2>
             <button
@@ -125,7 +125,7 @@ export function AskResume({ locale, labels }: AskResumeProps) {
                     <button
                       type="button"
                       onClick={() => void ask(suggestion)}
-                      className="min-h-11 w-full cursor-pointer border-2 border-fg px-3 py-2 text-left text-sm font-semibold hover:bg-fg hover:text-bg"
+                      className="min-h-11 w-full cursor-pointer rounded-xl border border-line px-3 py-2 text-left text-sm font-semibold hover:border-accent hover:bg-accent/20"
                     >
                       {suggestion}
                     </button>
@@ -136,11 +136,11 @@ export function AskResume({ locale, labels }: AskResumeProps) {
             <div aria-live="polite" aria-busy={busy} className="space-y-4">
               {exchanges.map((exchange) => (
                 <div key={exchange.id} className="space-y-2">
-                  <p className="ml-8 bg-accent px-3 py-2 text-sm text-on-accent">
+                  <p className="ml-8 rounded-xl rounded-br-sm bg-accent px-3 py-2 text-sm text-on-accent">
                     {exchange.question}
                   </p>
                   {exchange.answer && (
-                    <div className="mr-8 border-2 border-fg px-3 py-2">
+                    <div className="mr-8 rounded-xl rounded-bl-sm border border-line bg-bg/60 px-3 py-2">
                       <p className="text-xs font-bold text-accent-text uppercase">
                         {labels.answerLabel}
                       </p>
@@ -157,7 +157,7 @@ export function AskResume({ locale, labels }: AskResumeProps) {
             <div ref={end} />
           </div>
 
-          <form onSubmit={onSubmit} className="flex border-t-4 border-fg">
+          <form onSubmit={onSubmit} className="flex border-t border-line">
             <input
               ref={input}
               value={draft}
@@ -170,7 +170,7 @@ export function AskResume({ locale, labels }: AskResumeProps) {
             <button
               type="submit"
               disabled={busy || !draft.trim()}
-              className="min-h-12 cursor-pointer bg-fg px-4 text-sm font-bold text-bg uppercase disabled:cursor-not-allowed disabled:opacity-60"
+              className="min-h-12 cursor-pointer bg-accent px-4 text-sm font-bold text-on-accent uppercase disabled:cursor-not-allowed disabled:opacity-60"
             >
               {labels.send}
             </button>
@@ -183,9 +183,15 @@ export function AskResume({ locale, labels }: AskResumeProps) {
         type="button"
         aria-expanded={isOpen}
         onClick={() => (isOpen ? close() : setIsOpen(true))}
-        className="fixed right-4 bottom-4 z-50 min-h-12 cursor-pointer border-2 border-bg bg-accent px-5 text-sm font-bold text-on-accent uppercase ring-2 ring-accent"
+        className="float-button fixed start-5 bottom-5 z-40 flex cursor-pointer items-center gap-3 rounded-2xl border border-accent/60 bg-[#140d24]/90 py-2 ps-2 pe-4 text-start backdrop-blur-md hover:shadow-[0_10px_28px_rgb(133_76_230/0.45)]"
       >
-        {labels.open}
+        <span aria-hidden="true" className="grid size-11 place-items-center rounded-xl bg-accent text-sm font-extrabold text-white">
+          DH
+        </span>
+        <span className="flex flex-col leading-tight">
+          <span className="text-sm font-bold">{labels.open}</span>
+          <span className="text-[0.7rem] text-muted">{labels.badge}</span>
+        </span>
       </button>
     </div>
   );
