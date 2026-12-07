@@ -42,9 +42,14 @@ architecture details, the pull request template and deploy steps.
 
 ## Brand
 
-- White background, near-black `#111111` text, one accent `#1f3fb5`.
-- Headings in Oswald (bold, uppercase). Body in Inter. Both through `next/font`.
-- Editorial look: thick rules, big numbers, white space. Dark mode keeps it.
+- Dark only: background `#090917` (sections alternate with `#1c1e27`), text
+  `#f2f3f4`, muted `#b1b2b3`, one accent `#854ce6` (with `#9d6af0`, `#6714b4` and
+  `#c4a0ff` for gradients and soft text). No theme toggle.
+- Headings and body in Bricolage Grotesque, through `next/font`. Headings bold and
+  uppercase.
+- Large headings, generous white space, scroll-driven motion.
+- The downloadable resume follows the Harvard format: white, black, Times New Roman,
+  one column.
 - Tagline: "Focus today. Build tomorrow. All in." (English in both languages).
 
 ## Quality bar

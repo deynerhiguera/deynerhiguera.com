@@ -17,11 +17,10 @@ the repository root. They apply to every change.
 | `src/i18n/` | Locale config, typed dictionaries, `getI18n()` |
 | `src/components/layout/` | Header and footer |
 | `src/components/sections/` | Page sections |
-| `src/components/theme/` | Light and dark theme |
-| `src/components/crew/` | Cursor crew animation |
-| `src/components/cv/` | Printable resume sheet |
+| `src/components/motion/` | Scroll and pointer effects (`MotionRuntime`), split text, ambient background |
+| `src/components/cv/` | Harvard-format resume sheet, printed to PDF |
 | `src/components/assistant/` | Chat panel |
-| `src/content/` | Resume content: single source for pages, `/cv` and the assistant |
+| `src/content/` | Resume content: single source for pages, the resume PDF and the assistant |
 | `src/lib/assistant/` | Retrieval, prompt, rate limits and request checks |
 | `src/app/api/ask/` | Server route that calls the Claude API |
 | `src/lib/site.ts` | Site name, URL and section ids |
@@ -53,21 +52,26 @@ they are stale or longer than one page. PDF generation needs a local Chrome
 - Both are read at build time, so redeploy after changing them.
 - To test without a key, point `ANTHROPIC_BASE_URL` at a local stand-in.
 
-## Cursor crew
+## Motion
 
-Mark a section with `data-crew-section` and each element to build with
-`data-build="text" | "box" | "image"`. `data-build-by="deyner"` assigns a cursor.
+`MotionRuntime` drives every effect. Elements opt in with data attributes, so the
+markup stays server rendered:
 
-- Do not nest `data-build` elements.
-- Text elements should hug their content (`w-fit`), so the selection frame fits.
-- `initScript.ts` alone decides whether the animation runs (reduced motion,
-  low-end device, data saver, previous skip, late JavaScript, URL with a `#section`).
-- Content is hidden only with `clip-path`, so it stays in the accessibility tree.
-- `plan.ts` and `typing.ts` are pure and unit tested.
-- The first screen must finish within 4 seconds; timings are in `config.ts`.
+- `data-motion-reveal="rise" | "start" | "end" | "scale" | "letters"`: animates once
+  on entering the viewport. `--motion-delay` staggers items.
+- `data-motion-scroll="timeline" | "about" | "portrait"`: writes scroll progress to
+  CSS variables once per frame.
+- `data-motion-stack` with `data-motion-stack-item`: sticky service cards, equalized
+  to the tallest card.
+- `data-motion-loop`: looping animations (marquees, glows) run only while visible.
 
-Lighthouse counts clipped text as painted, so its LCP does not measure when the
-build finishes. Check the real finish time as well.
+Everything respects `prefers-reduced-motion`. After editing `globals.css`, restart
+`npm run dev`: Turbopack can keep serving the old stylesheet.
+
+## Resume PDF
+
+`/cv` renders the resume only so `npm run cv:pdf` can print it. It is not linked,
+not in the sitemap and marked `noindex`; visitors download the PDF.
 
 ## Pull request template
 
@@ -102,7 +106,7 @@ Screenshots live in the orphan branch `pr-assets`, never in the feature branch.
 ## Verify before a pull request
 
 1. `npm run check` (this repository does not use GitHub Actions)
-2. `npm start`, then check both languages, both themes, a 390px wide screen,
+2. `npm start`, then check both languages, a 390px wide screen,
    keyboard navigation and reduced motion.
 3. Run Lighthouse on mobile and desktop.
 
