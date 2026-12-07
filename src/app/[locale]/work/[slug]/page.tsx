@@ -45,14 +45,14 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/wor
   const back = `${localeHref(locale)}#work`;
 
   return (
-    <article className="frame max-w-4xl py-12 md:py-20">
-      <a href={back} className="inline-flex min-h-11 items-center text-sm font-bold underline">
+    <article className="frame mx-auto max-w-5xl pt-32 pb-20">
+      <a href={back} className="inline-flex min-h-11 items-center rounded-full border border-line px-5 text-sm font-semibold hover:border-accent">
         ← {labels.back}
       </a>
-      <p className="mt-8 text-sm font-semibold text-accent-text uppercase">
+      <p className="mt-10 text-sm font-semibold tracking-[0.16em] text-accent-text uppercase">
         {number} · {labels[project.kind]} · {project.context}
       </p>
-      <h1 className="mt-3 text-5xl display md:text-7xl">{project.title[locale]}</h1>
+      <h1 className="mt-4 text-[clamp(2.75rem,7vw,6rem)] leading-[0.95] font-extrabold uppercase">{project.title[locale]}</h1>
       <p className="mt-6 max-w-2xl text-xl text-muted">{project.summary[locale]}</p>
 
       <div className="mt-10">
@@ -66,11 +66,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/wor
       </div>
 
       {project.sections.map((section) => (
-        <section key={section.title.en} className="mt-12 pt-6 rule-top">
-          <h2 className="text-3xl display">{section.title[locale]}</h2>
-          {section.body && <p className="mt-4 text-lg leading-relaxed">{section.body[locale]}</p>}
+        <section key={section.title.en} className="mt-14 pt-8 border-t border-line">
+          <h2 className="text-3xl font-semibold md:text-4xl">{section.title[locale]}</h2>
+          {section.body && <p className="mt-4 text-lg leading-relaxed text-muted">{section.body[locale]}</p>}
           {section.points && (
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-lg">
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-lg text-muted marker:text-accent">
               {section.points.map((point) => (
                 <li key={point.en}>{point[locale]}</li>
               ))}
@@ -80,8 +80,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/wor
       ))}
 
       {project.stack.length > 0 && (
-        <section className="mt-12 pt-6 rule-top">
-          <h2 className="mb-4 text-3xl display">{labels.stack}</h2>
+        <section className="mt-12 pt-6 border-t border-line">
+          <h2 className="mb-4 text-3xl font-semibold md:text-4xl">{labels.stack}</h2>
           <Chips items={project.stack} />
         </section>
       )}
@@ -91,7 +91,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/wor
           <a
             href={project.repository}
             rel="noopener"
-            className="inline-flex min-h-12 items-center border-2 border-fg px-6 text-sm font-bold uppercase hover:bg-fg hover:text-bg"
+            className="cta-space-btn"
           >
             {labels.repository}
           </a>

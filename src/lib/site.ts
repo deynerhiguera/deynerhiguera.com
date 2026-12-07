@@ -4,6 +4,6 @@ export const site = {
 } as const;
 
 /** Home page sections, in reading order. */
-export const sectionIds = ["about", "career", "skills", "work", "contact"] as const;
+export const sectionIds = ["services", "career", "work", "about", "skills", "contact"] as const;
 
 export type SectionId = (typeof sectionIds)[number];

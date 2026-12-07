@@ -91,9 +91,9 @@ export function CommandPalette({ commands, labels }: CommandPaletteProps) {
         aria-label={labels.open}
         aria-keyshortcuts="Meta+K Control+K"
         title={labels.open}
-        className="flex h-11 min-w-11 cursor-pointer items-center justify-center px-1 text-sm font-bold hover:text-accent-text"
+        className="flex h-12 cursor-pointer items-center justify-center rounded-full border border-line px-4 text-sm font-bold hover:border-accent-2"
       >
-        <span aria-hidden="true" className="border-2 border-current px-1.5 py-0.5">
+        <span aria-hidden="true" className="px-1.5 py-0.5">
           ⌘K
         </span>
       </button>
@@ -103,9 +103,9 @@ export function CommandPalette({ commands, labels }: CommandPaletteProps) {
         aria-label={labels.title}
         // Clicking the backdrop targets the dialog itself.
         onClick={(event) => event.target === event.currentTarget && event.currentTarget.close()}
-        className="mx-auto mt-[12vh] w-[min(34rem,calc(100%-2rem))] border-4 border-fg bg-bg p-0 text-fg backdrop:bg-black/60"
+        className="mx-auto mt-[12vh] w-[min(34rem,calc(100%-2rem))] overflow-hidden rounded-2xl border border-line bg-surface p-0 text-fg shadow-[0_0_60px_-10px_var(--accent)] backdrop:bg-black/70 backdrop:backdrop-blur-sm"
       >
-        <div className="flex border-b-4 border-fg">
+        <div className="flex border-b border-line">
           <input
             autoFocus
             role="combobox"
