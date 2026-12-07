@@ -86,12 +86,10 @@ export const es: Dictionary = {
   },
   cv: {
     title: "Hoja de vida",
-    back: "Volver al sitio",
-    download: "Descargar CV",
-    print: "Imprimir",
-    summary: "Perfil",
     experience: "Experiencia",
-    skills: "Habilidades",
+    skills: "Habilidades y certificaciones",
+    spokenLanguages: "Idiomas",
+    interests: "Intereses",
   },
   assistant: {
     open: "Pregunta a mi CV",

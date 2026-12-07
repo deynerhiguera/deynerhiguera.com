@@ -83,12 +83,10 @@ export const en = {
   },
   cv: {
     title: "Resume",
-    back: "Back to site",
-    download: "Download CV",
-    print: "Print",
-    summary: "Profile",
     experience: "Experience",
-    skills: "Skills",
+    skills: "Skills & certifications",
+    spokenLanguages: "Spoken languages",
+    interests: "Interests",
   },
   assistant: {
     open: "Ask my resume",

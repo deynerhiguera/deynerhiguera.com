@@ -109,13 +109,10 @@
   }
 }
 
-/* The resume is always printed on white, whatever the screen theme is. */
+/* Printable resume (Harvard format): white, serif, whatever the screen theme is. */
 .cv-sheet {
-  --bg: #ffffff;
-  --fg: #111111;
-  --muted: #444444;
-  --accent-text: #1f3fb5;
   color-scheme: light;
+  font-family: "Times New Roman", Times, serif;
 }
 
 @page {
